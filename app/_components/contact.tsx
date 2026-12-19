@@ -1,10 +1,20 @@
-import { FaFacebook, FaInstagram } from "react-icons/fa6"
-import Reveal from "./reveal"
-import { FaYoutube } from "react-icons/fa"
-import { BsTelephone } from "react-icons/bs"
-import { IoLocationOutline, IoMailOutline } from "react-icons/io5"
+"use client"
 
-export default function Contact() {
+import {FaFacebook, FaInstagram, FaLink} from "react-icons/fa6"
+import Reveal from "./reveal"
+import {FaYoutube} from "react-icons/fa"
+import {BsTelephone} from "react-icons/bs"
+import {IoLocationOutline, IoMailOutline} from "react-icons/io5"
+import {ContactItem, SocialMediaItem} from "@/app/types/general";
+
+type Props = {
+    contact: ContactItem | null,
+    socialMedia: SocialMediaItem[] | []
+}
+
+export default function Contact(props: Props) {
+    const {contact, socialMedia} = props;
+
     return (
         <main className="px-4 py-20 sm:py-24">
             <section id="kontak" className="mx-auto max-w-6xl">
@@ -20,34 +30,35 @@ export default function Contact() {
                             <ul className="space-y-6">
                                 <li className="flex flex-col gap-3 md:flex-row">
                                     <div className="icon">
-                                        <BsTelephone className="dark:text-brand-200" />
+                                        <BsTelephone className="dark:text-brand-200"/>
                                     </div>
                                     <div>
                                         <p className="font-semibold">Telepon</p>
                                         <a href="tel:+02547877057" className="link">
-                                            (0254) 7877057
+                                            {contact?.phone ? <>{contact.phone}</> : <>(0254) 7877057</>}
                                         </a>
                                     </div>
                                 </li>
                                 <li className="flex flex-col gap-3 md:flex-row">
                                     <div className="icon">
-                                        <IoMailOutline className="dark:text-brand-200" />
+                                        <IoMailOutline className="dark:text-brand-200"/>
                                     </div>
                                     <div>
                                         <p className="font-semibold">Email</p>
                                         <a href="mailto:alkhairiyah.university@gmail.com" className="link">
-                                            alkhairiyah.university@gmail.com
+                                            {contact?.email ? <>{contact.email}</> : <>alkhairiyah.university@gmail.com</>}
                                         </a>
                                     </div>
                                 </li>
                                 <li className="flex flex-col gap-3 md:flex-row">
                                     <div className="icon">
-                                        <IoLocationOutline className="dark:text-brand-200" />
+                                        <IoLocationOutline className="dark:text-brand-200"/>
                                     </div>
                                     <div>
                                         <p className="font-semibold">Alamat</p>
                                         <p className="text-slate-600 text-wrap dark:text-slate-300">
-                                            Jl. Kh.Enggus Arja No.1, Kec. Citangkil, Kota Cilegon
+                                            {contact?.address ? <>{contact.address}</> : <>Jl. Kh.Enggus Arja No.1, Kec.
+                                                Citangkil, Kota Cilegon</>}
                                         </p>
                                     </div>
                                 </li>
@@ -57,33 +68,53 @@ export default function Contact() {
                                     Ikuti Kami
                                 </p>
                                 <div className="flex flex-wrap gap-3">
-                                    <a
-                                        className="social flex gap-1 items-center"
-                                        href="https://www.instagram.com/humas_unival"
-                                        target="_blank"
-                                        rel="noopener"
-                                    >
-                                        <FaInstagram />
-                                        Instagram
-                                    </a>
-                                    <a
-                                        className="social flex items-center gap-1"
-                                        href="https://www.facebook.com/share/1CGXwtSxKG/"
-                                        target="_blank"
-                                        rel="noopener"
-                                    >
-                                        <FaFacebook />
-                                        Facebook
-                                    </a>
-                                    <a
-                                        className="social flex items-center gap-1"
-                                        href="https://www.youtube.com/@al-khairiyahtv432"
-                                        target="_blank"
-                                        rel="noopener"
-                                    >
-                                        <FaYoutube />
-                                        YouTube
-                                    </a>
+                                    {socialMedia.length ?
+                                        <>
+                                            {socialMedia.map((item, index) => {
+                                                return <a
+                                                    className="social flex gap-1 items-center"
+                                                    href={item.url}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    key={index}
+                                                >
+                                                    <FaLink/>
+                                                    {item.name}
+                                                </a>
+                                            })}
+                                        </>
+                                        :
+                                        <>
+                                            <a
+                                                className="social flex gap-1 items-center"
+                                                href="https://www.instagram.com/humas_unival"
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                <FaInstagram/>
+                                                Instagram
+                                            </a>
+
+                                            <a
+                                                className="social flex items-center gap-1"
+                                                href="https://www.facebook.com/share/1CGXwtSxKG/"
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                <FaFacebook/>
+                                                Facebook
+                                            </a>
+                                            <a
+                                                className="social flex items-center gap-1"
+                                                href="https://www.youtube.com/@al-khairiyahtv432"
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                <FaYoutube/>
+                                                YouTube
+                                            </a>
+                                        </>
+                                    }
                                 </div>
                             </div>
                         </div>

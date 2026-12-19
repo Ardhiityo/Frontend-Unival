@@ -18,12 +18,13 @@ const nextConfig: NextConfig = {
         hostname: "panel.unival-cilegon.ac.id",
         pathname: "/storage/news/**",
       },
-      // {
-      //   protocol: "http",
-      //   hostname: "backend-unival.test",
-      //   pathname: "/storage/**",
-      // },
+      {
+        protocol: "http",
+        hostname: "backend-unival.test",
+        pathname: "/storage/**",
+      },
     ],
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
   }
 };
 

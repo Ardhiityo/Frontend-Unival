@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
         pathname: "/storage/news/**",
       },
       {
+        protocol: "https",
+        hostname: "panel.unival-cilegon.ac.id",
+        pathname: "/storage/hero-sections/**",
+      },
+      {
+        protocol: "https",
+        hostname: "panel.unival-cilegon.ac.id",
+        pathname: "/storage/about-sections/**",
+      },
+      {
         protocol: "http",
         hostname: "backend-unival.test",
         pathname: "/storage/**",

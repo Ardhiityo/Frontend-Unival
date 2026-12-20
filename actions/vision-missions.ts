@@ -6,7 +6,11 @@ import {ActionResponse, Mission, VisionMissionItem} from "@/app/types/general";
 export async function getVisionMissions(): Promise<ActionResponse<VisionMissionItem | null>> {
     const baseUrl = environment.API_URL;
 
-    const response = await fetch(`${baseUrl}/vision-missions`);
+    const response = await fetch(`${baseUrl}/vision-missions`, {
+        next: {
+            revalidate: 3600,
+        },
+    });
 
     if (!response.ok) {
         return {

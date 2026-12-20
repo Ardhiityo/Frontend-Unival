@@ -69,6 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${sora.variable} scroll-smooth`}
       style={{
         fontFamily:

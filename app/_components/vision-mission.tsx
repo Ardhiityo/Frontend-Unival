@@ -21,7 +21,7 @@ export function VisionMission({visionMissions}: { visionMissions: VisionMissionI
                         <div className="glass rounded-4xl p-8 h-full">
                             <span className="badge-num">Visi</span>
                             {visionMissions?.vision?.description ? (
-                                <p
+                                <div
                                     className="mt-5 font-display text-xl font-bold leading-snug sm:text-2xl"
                                     dangerouslySetInnerHTML={{
                                         __html: visionMissions.vision.description,

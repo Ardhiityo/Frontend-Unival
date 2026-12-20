@@ -3,12 +3,11 @@
 import Image from "next/image";
 import Reveal from "./reveal";
 import Link from "next/link";
-import {environment} from "../config/environment";
-import {useEffect, useState} from "react";
-import {AboutSectionItem} from "../types/general";
-import {getYoutubeEmbedUrl} from "../lib/utils";
+import { AboutSectionItem } from "../types/general";
+import { getYoutubeEmbedUrl } from "../lib/utils";
+import { useState } from "react";
 
-export function About({aboutSection}: { aboutSection: AboutSectionItem | null }) {
+export function About({ aboutSection }: { aboutSection: AboutSectionItem | null }) {
     const [isPlaying, setIsPlaying] = useState(false);
 
     return (
@@ -89,7 +88,7 @@ export function About({aboutSection}: { aboutSection: AboutSectionItem | null })
                                                         viewBox="0 0 24 24"
                                                         className="h-8 w-8 fill-white"
                                                     >
-                                                        <path d="M8 5v14l11-7z"/>
+                                                        <path d="M8 5v14l11-7z" />
                                                     </svg>
                                                 </div>
                                             </div>
@@ -104,7 +103,7 @@ export function About({aboutSection}: { aboutSection: AboutSectionItem | null })
                                 preload="none"
                                 poster="/assets/images/thumbnail.webp"
                             >
-                                <source src="/unival.mp4" type="video/mp4"/>
+                                <source src="/unival.mp4" type="video/mp4" />
                                 Browser Anda tidak mendukung video.
                             </video>
                         )}
@@ -125,7 +124,7 @@ export function About({aboutSection}: { aboutSection: AboutSectionItem | null })
                     {aboutSection?.description ? (
                         <div
                             className="flex flex-col gap-2 text-slate-600 dark:text-slate-300"
-                            dangerouslySetInnerHTML={{__html: aboutSection.description}}
+                            dangerouslySetInnerHTML={{ __html: aboutSection.description }}
                         />
                     ) : (
                         <>
@@ -138,7 +137,7 @@ export function About({aboutSection}: { aboutSection: AboutSectionItem | null })
                                 >
                                     <b>Brigadir Jendral {"KH.Syam'un"}</b>
                                 </a>{" "}
-                                pada tahun <b>1916</b>, nama <br/> Al-Khairiyah tersebar di
+                                pada tahun <b>1916</b>, nama <br /> Al-Khairiyah tersebar di
                                 berbagai kota sebagai sekolah Islam terjangkau yang tumbuh
                                 bersama masyarakat, dan jaringan alumni yang tersebar di
                                 berbagai sektor strategis nasional maupun internasional.
@@ -150,7 +149,7 @@ export function About({aboutSection}: { aboutSection: AboutSectionItem | null })
                                     Surat Keputusan (SK) Kemendikbud dengan nomor 1247/M/2020
                                     tertanggal 30 Desember 2020
                                 </b>
-                                , dan sejak tahun <b>1916</b> nama <br/> Al-Khairiyah menjadi
+                                , dan sejak tahun <b>1916</b> nama <br /> Al-Khairiyah menjadi
                                 pelopor pendidikan terjangkau yang berkualitas bagi masyarakat,
                                 kini Universitas Al-Khairiyah menjadi{" "}
                                 <b>Perguruan Tinggi Swasta No. 1</b> di Kota Cilegon

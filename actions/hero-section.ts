@@ -1,16 +1,18 @@
-"use server"
+"use server";
 
 import { environment } from "@/app/config/environment";
 import { ActionResponse, HeroSectionItem } from "@/app/types/general";
 
-export async function getHeroSections(): Promise<ActionResponse<HeroSectionItem | null>> {
+export async function getHeroSections(): Promise<
+    ActionResponse<HeroSectionItem | null>
+> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/hero-sections`);
+    const response = await fetch(`${baseUrl}/hero-sections`, { cache: "no-store" });
 
     if (!response.ok) {
         return {
             success: false,
-            data: null
+            data: null,
         };
     }
 
@@ -18,6 +20,6 @@ export async function getHeroSections(): Promise<ActionResponse<HeroSectionItem 
 
     return {
         success: true,
-        data: result.data
+        data: result.data,
     };
 }

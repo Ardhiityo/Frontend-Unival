@@ -1,16 +1,18 @@
-"use server"
+"use server";
 
 import { environment } from "@/app/config/environment";
 import { ActionResponse, ContactItem } from "@/app/types/general";
 
-export async function getContact(): Promise<ActionResponse<ContactItem | null>> {
+export async function getContact(): Promise<
+    ActionResponse<ContactItem | null>
+> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/contacts`);
+    const response = await fetch(`${baseUrl}/contacts`, { cache: "no-store" });
 
     if (!response.ok) {
         return {
             success: false,
-            data: null
+            data: null,
         };
     }
 
@@ -18,6 +20,6 @@ export async function getContact(): Promise<ActionResponse<ContactItem | null>> 
 
     return {
         success: true,
-        data: result.data
+        data: result.data,
     };
 }

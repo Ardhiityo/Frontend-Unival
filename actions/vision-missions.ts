@@ -1,16 +1,20 @@
-"use server"
+"use server";
 
 import { environment } from "@/app/config/environment";
 import { ActionResponse, Mission, VisionMissionItem } from "@/app/types/general";
 
-export async function getVisionMissions(): Promise<ActionResponse<VisionMissionItem | null>> {
+export async function getVisionMissions(): Promise<
+    ActionResponse<VisionMissionItem | null>
+> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/vision-missions`);
+    const response = await fetch(`${baseUrl}/vision-missions`, {
+        cache: "no-store",
+    });
 
     if (!response.ok) {
         return {
             success: false,
-            data: null
+            data: null,
         };
     }
 
@@ -18,20 +22,18 @@ export async function getVisionMissions(): Promise<ActionResponse<VisionMissionI
 
     const vision = result.data.vision;
 
-    const missions = result.data.missions.map(
-        (item: Mission, index: number) => {
-            return {
-                ...item,
-                delay: index * 80,
-            };
-        },
-    );
+    const missions = result.data.missions.map((item: Mission, index: number) => {
+        return {
+            ...item,
+            delay: index * 80,
+        };
+    });
 
     return {
         success: true,
         data: {
             vision,
-            missions
-        }
+            missions,
+        },
     };
 }

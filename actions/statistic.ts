@@ -5,7 +5,7 @@ import { environment } from "@/app/config/environment";
 
 export async function getStatistics(): Promise<ActionResponse<StatisticItem[] | []>> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/statistics`)
+    const response = await fetch(`${baseUrl}/statistics`, { cache: "no-store" })
 
     if (!response.ok) {
         return {

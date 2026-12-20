@@ -1,16 +1,18 @@
-"use server"
+"use server";
 
 import { environment } from "@/app/config/environment";
 import { AboutSectionItem, ActionResponse } from "@/app/types/general";
 
-export async function getAboutSections(): Promise<ActionResponse<AboutSectionItem | null>> {
+export async function getAboutSections(): Promise<
+    ActionResponse<AboutSectionItem | null>
+> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/abouts`);
+    const response = await fetch(`${baseUrl}/abouts`, { cache: "no-store" });
 
     if (!response.ok) {
         return {
             success: false,
-            data: null
+            data: null,
         };
     }
 
@@ -18,6 +20,6 @@ export async function getAboutSections(): Promise<ActionResponse<AboutSectionIte
 
     return {
         success: true,
-        data: result.data
+        data: result.data,
     };
 }

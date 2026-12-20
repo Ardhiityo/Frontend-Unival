@@ -1,71 +1,7 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { environment } from "../config/environment";
-import { Mission, VisionMissionItem } from "../types/general";
+import {VisionMissionItem} from "../types/general";
 import Reveal from "./reveal";
 
-// const missions = [
-//     {
-//         title: "Pengabdian Masyarakat",
-//         description:
-//             "Menyelenggarakan inovasi Tridharma Perguruan Tinggi dengan akses pendidikan, pengajaran, penelitian, pengabdian masyarakat yang baik dan berkualitas.",
-//         delay: 0,
-//     },
-//     {
-//         title: "Pendidikan Berkualitas",
-//         description:
-//             "Menyelenggarakan pendidikan yang bermutu, dinamis, beradaptasi dengan teknologi yang menghasilkan lulusan yang beriman, bertaqwa, berakhlaq mulia, dan mampu bersaing di pasar tenaga kerja secara global.",
-//         delay: 80,
-//     },
-//     {
-//         title: "Riset & Inovasi",
-//         description:
-//             "Menyelenggarakan penelitian dan pengabdian masyarakat yang berkontribusi kepada pengembangan ilmu pengetahuan dan teknologi.",
-//         delay: 160,
-//     },
-//     {
-//         title: "Karakter & Integritas",
-//         description:
-//             "Menyelenggarakan iklim akademik dengan tata pamong universitas secara adil, bertanggung jawab, transparan yang kredibel berdasarkan kebijakan pendidikan nasional.",
-//         delay: 240,
-//     },
-//     {
-//         title: "Kolaborasi Global",
-//         description:
-//             "Menyelenggarakan kerjasama dengan cara membangun jaringan Nasional dan Internasional dalam pengembangan ilmu pengetahuan dan teknologi yang bermanfaat bagi kesejahteraan dan kemajuan masyarakat.",
-//         delay: 320,
-//     },
-// ];
-
-export function VisionMission() {
-    const baseUrl = environment.API_URL;
-    const [visionMissions, setVisionMissions] =
-        useState<VisionMissionItem | null>(null);
-
-    useEffect(() => {
-        async function fetchVisionMissions() {
-            const response = await fetch(`${baseUrl}/vision-missions`);
-            if (response.ok) {
-                const result = await response.json();
-                const vision = result.data.vision;
-                const missions = result.data.missions.map(
-                    (item: Mission, index: number) => {
-                        return {
-                            ...item,
-                            delay: index * 80,
-                        };
-                    },
-                );
-                setVisionMissions({
-                    vision,
-                    missions,
-                });
-            }
-        }
-        fetchVisionMissions();
-    }, [baseUrl]);
-
+export function VisionMission({visionMissions}: { visionMissions: VisionMissionItem | null }) {
     return (
         <div className="px-4 py-20 sm:py-24">
             <div className="mx-auto max-w-6xl">

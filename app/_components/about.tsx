@@ -1,30 +1,16 @@
+"use client"
+
 import Image from "next/image";
 import Reveal from "./reveal";
 import Link from "next/link";
-import { environment } from "../config/environment";
-import { useEffect, useState } from "react";
-import { AboutSectionItem } from "../types/general";
-import { getYoutubeEmbedUrl } from "../lib/utils";
+import {environment} from "../config/environment";
+import {useEffect, useState} from "react";
+import {AboutSectionItem} from "../types/general";
+import {getYoutubeEmbedUrl} from "../lib/utils";
 
-export function About() {
-    const baseUrl = environment.API_URL;
-
+export function About({aboutSection}: { aboutSection: AboutSectionItem | null }) {
     const [isPlaying, setIsPlaying] = useState(false);
 
-    const [aboutSection, setAboutSection] = useState<AboutSectionItem | null>(
-        null,
-    );
-
-    useEffect(() => {
-        async function fetchAboutSections() {
-            const response = await fetch(`${baseUrl}/abouts`);
-            if (response.ok) {
-                const result = await response.json();
-                setAboutSection(result.data);
-            }
-        }
-        fetchAboutSections();
-    }, [baseUrl]);
     return (
         <main className="px-4 py-20 sm:py-28 relative">
             <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
@@ -51,7 +37,8 @@ export function About() {
                                 className="w-full rounded-3xl object-cover"
                             />
                         )}
-                        <div className="floater floater-slow glass absolute -lef-15 bottom-3 hidden rounded-2xl px-4 py-3 sm:block">
+                        <div
+                            className="floater floater-slow glass absolute -lef-15 bottom-3 hidden rounded-2xl px-4 py-3 sm:block">
                             <p className="text-[10px] uppercase tracking-widest text-slate-700 dark:text-slate-400 font-bold">
                                 {aboutSection?.founder_label_title ? (
                                     <>{aboutSection.founder_label_title}</>
@@ -94,13 +81,15 @@ export function About() {
                                                 className="object-cover"
                                                 sizes="(max-width: 768px) 100vw, 50vw"
                                             />
-                                            <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/40">
-                                                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 shadow-lg transition group-hover:scale-110">
+                                            <div
+                                                className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/40">
+                                                <div
+                                                    className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 shadow-lg transition group-hover:scale-110">
                                                     <svg
                                                         viewBox="0 0 24 24"
                                                         className="h-8 w-8 fill-white"
                                                     >
-                                                        <path d="M8 5v14l11-7z" />
+                                                        <path d="M8 5v14l11-7z"/>
                                                     </svg>
                                                 </div>
                                             </div>
@@ -115,7 +104,7 @@ export function About() {
                                 preload="none"
                                 poster="/assets/images/thumbnail.webp"
                             >
-                                <source src="/unival.mp4" type="video/mp4" />
+                                <source src="/unival.mp4" type="video/mp4"/>
                                 Browser Anda tidak mendukung video.
                             </video>
                         )}
@@ -136,7 +125,7 @@ export function About() {
                     {aboutSection?.description ? (
                         <div
                             className="flex flex-col gap-2 text-slate-600 dark:text-slate-300"
-                            dangerouslySetInnerHTML={{ __html: aboutSection.description }}
+                            dangerouslySetInnerHTML={{__html: aboutSection.description}}
                         />
                     ) : (
                         <>
@@ -149,7 +138,7 @@ export function About() {
                                 >
                                     <b>Brigadir Jendral {"KH.Syam'un"}</b>
                                 </a>{" "}
-                                pada tahun <b>1916</b>, nama <br /> Al-Khairiyah tersebar di
+                                pada tahun <b>1916</b>, nama <br/> Al-Khairiyah tersebar di
                                 berbagai kota sebagai sekolah Islam terjangkau yang tumbuh
                                 bersama masyarakat, dan jaringan alumni yang tersebar di
                                 berbagai sektor strategis nasional maupun internasional.
@@ -161,7 +150,7 @@ export function About() {
                                     Surat Keputusan (SK) Kemendikbud dengan nomor 1247/M/2020
                                     tertanggal 30 Desember 2020
                                 </b>
-                                , dan sejak tahun <b>1916</b> nama <br /> Al-Khairiyah menjadi
+                                , dan sejak tahun <b>1916</b> nama <br/> Al-Khairiyah menjadi
                                 pelopor pendidikan terjangkau yang berkualitas bagi masyarakat,
                                 kini Universitas Al-Khairiyah menjadi{" "}
                                 <b>Perguruan Tinggi Swasta No. 1</b> di Kota Cilegon

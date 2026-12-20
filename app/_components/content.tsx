@@ -1,5 +1,3 @@
-"use client"
-
 import {BackgroundGradient} from "./background-gradient";
 import {VisionMission} from "./vision-mission";
 import {Faculties} from "./faculties";
@@ -9,22 +7,42 @@ import {Information} from "./information";
 import {About} from "./about";
 import {HeroSection} from "./hero-section";
 import {News} from "./news";
-import {ContactItem, SocialMediaItem} from "@/app/types/general";
+import {
+    AboutSectionItem,
+    ContactItem,
+    HeroSectionItem,
+    SocialMediaItem,
+    StatisticItem,
+    VisionMissionItem
+} from "@/app/types/general";
+import StatSection from "@/app/_components/stat-section";
 
 type Props = {
     contact: ContactItem | null,
-    socialMedia: SocialMediaItem[] | []
+    socialMedia: SocialMediaItem[] | [],
+    statistics: StatisticItem[] | [],
+    heroSection: HeroSectionItem | null,
+    aboutSection: AboutSectionItem | null,
+    visionMissions: VisionMissionItem | null
 }
 
 export default function Content(props: Props) {
-    const {contact, socialMedia} = props;
+    const {
+        contact,
+        socialMedia,
+        statistics,
+        heroSection,
+        aboutSection,
+        visionMissions
+    } = props;
 
     return (
         <main>
             <BackgroundGradient/>
-            <HeroSection/>
-            <About/>
-            <VisionMission/>
+            <HeroSection heroSection={heroSection}/>
+            <StatSection statistics={statistics}/>
+            <About aboutSection={aboutSection}/>
+            <VisionMission visionMissions={visionMissions}/>
             <Faculties/>
             <Service/>
             <News/>

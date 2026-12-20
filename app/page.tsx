@@ -1,52 +1,35 @@
-"use client";
-
 import Footer from "./_components/footer";
 import Header from "./_components/header";
 import Content from "./_components/content";
-import {useEffect, useState} from "react";
-import {environment} from "@/app/config/environment";
-import {ContactItem, SocialMediaItem} from "@/app/types/general";
+import {getContact} from "@/actions/contact";
+import {getSocialMedia} from "@/actions/social-media";
+import {getStatistics} from "@/actions/statistic";
+import {getHeroSections} from "@/actions/hero-section";
+import {getAboutSections} from "@/actions/about";
+import {getVisionMissions} from "@/actions/vision-missions";
 
-export default function Page() {
-    const baseUrl = environment.API_URL;
-    const [contact, setContact] =
-        useState<ContactItem | null>(null);
-    const [socialMedia, setSocialMedia] =
-        useState<SocialMediaItem[] | []>([]);
-
-    useEffect(() => {
-        async function fetchContact() {
-            const response = await fetch(`${baseUrl}/contacts`);
-            if (response.ok) {
-                const result = await response.json();
-                const contact = result.data;
-                setContact(contact);
-            }
-        }
-
-        async function fetchSocialMedia() {
-            const response = await fetch(`${baseUrl}/social-media`);
-            if (response.ok) {
-                const result = await response.json();
-                const socialMedia = result.data;
-                setSocialMedia(socialMedia);
-            }
-        }
-
-        fetchContact();
-        fetchSocialMedia();
-    }, [baseUrl]);
+export default async function Page() {
+    const contact = await getContact();
+    const socialMedia = await getSocialMedia();
+    const statistics = await getStatistics();
+    const heroSection = await getHeroSections();
+    const aboutSection = await getAboutSections();
+    const visionMissions = await getVisionMissions();
 
     return (
         <>
             <Header/>
             <Content
-                contact={contact}
-                socialMedia={socialMedia}
+                contact={contact.data}
+                socialMedia={socialMedia.data}
+                statistics={statistics.data}
+                heroSection={heroSection.data}
+                aboutSection={aboutSection.data}
+                visionMissions={visionMissions.data}
             />
             <Footer
-                contact={contact}
-                socialMedia={socialMedia}
+                contact={contact.data}
+                socialMedia={socialMedia.data}
             />
         </>
     );

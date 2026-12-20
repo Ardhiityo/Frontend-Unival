@@ -79,3 +79,11 @@ export type StatisticItem = {
     description: string;
     total: number;
 };
+
+export type ActionResponse<T = null> = {
+    success: false,
+    data: T
+} | {
+    success: true,
+    data: T
+}

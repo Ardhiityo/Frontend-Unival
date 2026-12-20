@@ -2,9 +2,9 @@
 
 import Reveal from "./reveal";
 import Image from "next/image";
-import {HeroSectionItem} from "../types/general";
+import { HeroSectionItem } from "../types/general";
 
-export function HeroSection({heroSection}: { heroSection: HeroSectionItem | null }) {
+export function HeroSection({ heroSection }: { heroSection: HeroSectionItem | null }) {
     return (
         <section
             id="home"
@@ -12,27 +12,27 @@ export function HeroSection({heroSection}: { heroSection: HeroSectionItem | null
         >
             <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
                 <Reveal>
-                        <span className="pill">
-                            {heroSection?.label ? (
-                                heroSection.label
-                            ) : (
-                                <>Excellent · Innovative · {"Santri's "}Character</>
-                            )}
-                        </span>
+                    <span className="pill">
+                        {heroSection?.label ? (
+                            heroSection.label
+                        ) : (
+                            <>Excellent · Innovative · {"Santri's "}Character</>
+                        )}
+                    </span>
                     <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                         {heroSection?.title ? (
                             <>
                                 {heroSection.title.slice(0, 10)}
                                 <span className="text-gradient">
-                                        {heroSection.title.slice(10)}
-                                    </span>
+                                    {heroSection.title.slice(10)}
+                                </span>
                             </>
                         ) : (
                             <>
                                 Membentuk Generasi{" "}
                                 <span className="text-gradient">
-                                        Baik &amp; Berdaya Saing Global
-                                    </span>
+                                    Baik &amp; Berdaya Saing Global
+                                </span>
                             </>
                         )}
                     </h1>

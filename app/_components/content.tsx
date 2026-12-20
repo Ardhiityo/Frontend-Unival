@@ -1,12 +1,12 @@
-import {BackgroundGradient} from "./background-gradient";
-import {VisionMission} from "./vision-mission";
-import {Faculties} from "./faculties";
-import {Service} from "./service";
+import { BackgroundGradient } from "./background-gradient";
+import { VisionMission } from "./vision-mission";
+import { Faculties } from "./faculties";
+import { Service } from "./service";
 import Contact from "./contact";
-import {Information} from "./information";
-import {About} from "./about";
-import {HeroSection} from "./hero-section";
-import {News} from "./news";
+import { Information } from "./information";
+import { About } from "./about";
+import { HeroSection } from "./hero-section";
+import { News } from "./news";
 import {
     AboutSectionItem,
     ContactItem,
@@ -38,15 +38,15 @@ export default function Content(props: Props) {
 
     return (
         <main>
-            <BackgroundGradient/>
-            <HeroSection heroSection={heroSection}/>
-            <StatSection statistics={statistics}/>
-            <About aboutSection={aboutSection}/>
-            <VisionMission visionMissions={visionMissions}/>
-            <Faculties/>
-            <Service/>
-            <News/>
-            <Information/>
+            <BackgroundGradient />
+            <HeroSection heroSection={heroSection} />
+            <StatSection statistics={statistics} />
+            <About aboutSection={aboutSection} />
+            <VisionMission visionMissions={visionMissions} />
+            <Faculties />
+            <Service />
+            <News />
+            <Information />
             <Contact
                 socialMedia={socialMedia}
                 contact={contact}

@@ -4,7 +4,7 @@ import {environment} from "@/app/config/environment";
 import {ActionResponse, Mission, VisionMissionItem} from "@/app/types/general";
 
 export async function getVisionMissions(): Promise<ActionResponse<VisionMissionItem | null>> {
-    const baseUrl = environment.API_URL;
+    const baseUrl = environment.API_URL_SERVER;
 
     const response = await fetch(`${baseUrl}/vision-missions`, {
         next: {

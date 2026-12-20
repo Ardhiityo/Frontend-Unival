@@ -4,7 +4,7 @@ import {environment} from "@/app/config/environment";
 import {AboutSectionItem, ActionResponse} from "@/app/types/general";
 
 export async function getAboutSections(): Promise<ActionResponse<AboutSectionItem | null>> {
-    const baseUrl = environment.API_URL;
+    const baseUrl = environment.API_URL_SERVER;
     const response = await fetch(`${baseUrl}/abouts`, {
         next: {
             revalidate: 3600,

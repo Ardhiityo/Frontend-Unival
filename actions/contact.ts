@@ -4,7 +4,7 @@ import {environment} from "@/app/config/environment";
 import {ActionResponse, ContactItem} from "@/app/types/general";
 
 export async function getContact(): Promise<ActionResponse<ContactItem | null>> {
-    const baseUrl = environment.API_URL;
+    const baseUrl = environment.API_URL_SERVER;
 
     const response = await fetch(`${baseUrl}/contacts`, {
         next: {

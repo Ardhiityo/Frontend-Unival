@@ -77,7 +77,7 @@ export default function Header() {
             id="navbar"
             className={`fixed left-1/2 top-3 z-50 -translate-x-1/2 transition-all duration-500 ${shrink ? "shrink" : ""}`}
         >
-            <nav className="island flex items-center justify-center gap-3 rounded-full px-3 py-2 sm:px-4 w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2rem)] max-w-6xl">
+            <nav className="island relative z-10 flex items-center justify-center gap-3 rounded-full px-3 py-2 sm:px-4 w-[calc(100vw-1.5rem)] sm:w-[calc(100vw-2rem)] max-w-6xl">
                 <Link
                     href="/#home"
                     className="flex shrink-0 items-center gap-2 pl-1 pr-2"
@@ -166,7 +166,7 @@ export default function Header() {
             </nav>
 
             <div
-                className={`mobile-menu mt-3 lg:hidden ${menuOpen ? "open" : ""}`}
+                className={`mobile-menu absolute left-0 right-0 top-full mt-3 lg:hidden ${menuOpen ? "open" : ""}`}
                 aria-hidden={!menuOpen}
             >
                 <div className="glass rounded-3xl p-3">

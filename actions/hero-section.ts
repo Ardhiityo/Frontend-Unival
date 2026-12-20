@@ -1,15 +1,11 @@
 "use server"
 
-import {environment} from "@/app/config/environment";
-import {ActionResponse, HeroSectionItem} from "@/app/types/general";
+import { environment } from "@/app/config/environment";
+import { ActionResponse, HeroSectionItem } from "@/app/types/general";
 
 export async function getHeroSections(): Promise<ActionResponse<HeroSectionItem | null>> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/hero-sections`, {
-        next: {
-            revalidate: 3600,
-        },
-    });
+    const response = await fetch(`${baseUrl}/hero-sections`);
 
     if (!response.ok) {
         return {
@@ -25,4 +21,3 @@ export async function getHeroSections(): Promise<ActionResponse<HeroSectionItem 
         data: result.data
     };
 }
-

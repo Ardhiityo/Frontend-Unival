@@ -1,16 +1,11 @@
 "use server"
 
-import {environment} from "@/app/config/environment";
-import {ActionResponse, Mission, VisionMissionItem} from "@/app/types/general";
+import { environment } from "@/app/config/environment";
+import { ActionResponse, Mission, VisionMissionItem } from "@/app/types/general";
 
 export async function getVisionMissions(): Promise<ActionResponse<VisionMissionItem | null>> {
     const baseUrl = environment.API_URL_SERVER;
-
-    const response = await fetch(`${baseUrl}/vision-missions`, {
-        next: {
-            revalidate: 3600,
-        },
-    });
+    const response = await fetch(`${baseUrl}/vision-missions`);
 
     if (!response.ok) {
         return {

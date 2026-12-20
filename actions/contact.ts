@@ -1,16 +1,11 @@
 "use server"
 
-import {environment} from "@/app/config/environment";
-import {ActionResponse, ContactItem} from "@/app/types/general";
+import { environment } from "@/app/config/environment";
+import { ActionResponse, ContactItem } from "@/app/types/general";
 
 export async function getContact(): Promise<ActionResponse<ContactItem | null>> {
     const baseUrl = environment.API_URL_SERVER;
-
-    const response = await fetch(`${baseUrl}/contacts`, {
-        next: {
-            revalidate: 3600,
-        },
-    });
+    const response = await fetch(`${baseUrl}/contacts`);
 
     if (!response.ok) {
         return {

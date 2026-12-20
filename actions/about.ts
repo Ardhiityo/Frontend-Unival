@@ -1,15 +1,11 @@
 "use server"
 
-import {environment} from "@/app/config/environment";
-import {AboutSectionItem, ActionResponse} from "@/app/types/general";
+import { environment } from "@/app/config/environment";
+import { AboutSectionItem, ActionResponse } from "@/app/types/general";
 
 export async function getAboutSections(): Promise<ActionResponse<AboutSectionItem | null>> {
     const baseUrl = environment.API_URL_SERVER;
-    const response = await fetch(`${baseUrl}/abouts`, {
-        next: {
-            revalidate: 3600,
-        },
-    });
+    const response = await fetch(`${baseUrl}/abouts`);
 
     if (!response.ok) {
         return {
@@ -25,4 +21,3 @@ export async function getAboutSections(): Promise<ActionResponse<AboutSectionIte
         data: result.data
     };
 }
-
